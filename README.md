@@ -1,66 +1,97 @@
 # BinSim
 
-## JCTC 单机 DGEMM 和复现资料
+BinSim simulates quantum many-body systems and molecular electronic structure.
+The repository includes a standalone C++ implementation for the JCTC paper
+and a Julia interface to C++ and CUDA libraries.
 
-[单机 C++ 使用说明](dgemm/README.md)包含 PySCF 积分生成、两层 SVD、完整 Hv、Davidson 和 LOBPCG。
-[正文和 SI 的复现指南](dgemm/jctc/README.md)提供 PySCF 与 pyscf_opt 对照、SVD1/SVD2 配对和 Cr₂ CASSCF。
-这套代码使用独立的 CMake 构建, 无需安装 Julia 或 CUDA。
+## Single-node DGEMM and JCTC reproduction
 
-只需从随稿记录生成八张表时, 在仓库根目录运行 `make -C dgemm/jctc tables`。
-生成三张图使用 `make -C dgemm/jctc figures`。两条命令都不会启动量子化学计算。
+The [single-node C++ guide](dgemm/README.md) covers integral generation with
+PySCF, two stages of singular value decomposition (SVD), full Hamiltonian–vector
+products (Hv), and the Davidson and LOBPCG solvers for full configuration
+interaction (FCI). This implementation uses CMake and builds without Julia or CUDA.
 
-## Julia、C++ 和 CUDA
+The [reproduction guide for the article and Supporting Information](dgemm/jctc/README.md)
+covers comparisons with PySCF and `pyscf_opt`, paired SVD1 and SVD2 runs, and
+Cr₂ CASSCF calculations.
 
-BinSim 是一个用于量子多体/量子化学模型模拟的 Julia 代码库，核心计算由 Julia 调用本仓库 `src/extern` 中的 C++/CUDA 动态库完成。当前代码支持：
+To regenerate the eight tables and three figures from the archived records,
+run these commands from the repository root. Neither command runs a quantum
+chemistry calculation.
 
-- 分子体系、周期性体系（PBC）和自定义模型体系；
-- FCI / Davidson 对角化；
-- VQE、ADAPT-VQE；
-- 实时演化（TDVA / RK4）；
-- CPU OpenMP 后端以及可选 CUDA 后端。
-- 位串类型支持 UInt32 / UInt64 / UInt128（对称和非对称基组）
+```bash
+make -C dgemm/jctc tables
+make -C dgemm/jctc figures
+```
 
-## 依赖版本
+## Julia, C++ and CUDA
 
-### 系统与编译器
+The Julia interface calls shared libraries built from the C++ and CUDA sources
+in `src/extern/`. It supports the following systems, methods and backends.
 
-| 组件 | 当前代码中的要求/默认值 | 说明 |
+- Molecules, systems with periodic boundary conditions (PBC), and custom models
+- FCI with Davidson diagonalization
+- The variational quantum eigensolver (VQE) and ADAPT-VQE
+- Real-time evolution using TDVA or RK4
+- OpenMP on CPUs and optional CUDA acceleration on NVIDIA GPUs
+- `UInt32`, `UInt64` and `UInt128` bit strings for bases with or without symmetry
+
+The rest of this README covers the Julia interface.
+
+## Requirements
+
+### System and compilers
+
+| Component | Requirement or default | Notes |
 | --- | --- | --- |
-| Linux | 推荐 | 动态库路径和 Makefile 按 Linux `.so` 组织。 |
-| C++ 编译器 | GCC/G++ 13+ 或其他支持 C++20 的编译器 | `src/Makefile` 使用 `-std=c++20`、OpenMP、`-fPIC -shared`。 |
-| CPU 指令集 | 默认 `-march=znver4 -mtune=znver4` | 需要按本机 CPU 修改，通用机器可改为 `-march=native -mtune=native`。 |
-| CUDA Toolkit | 默认路径 `/usr/local/cuda-12.9/bin/nvcc` | 只在构建 CUDA 动态库时需要；无 GPU 时可注释 CUDA 目标。 |
-| NVIDIA GPU 架构 | 默认 `sm_120` | 需要按实际 GPU 修改，例如 A100 常用 `sm_80`。 |
+| Linux | Recommended | The Makefile and library paths use Linux shared objects (`.so`). |
+| C++ compiler | GCC/G++ 13+ or another C++20 compiler with OpenMP support | `src/Makefile` uses `-std=c++20`, `-fopenmp`, `-fPIC` and `-shared`. |
+| CPU target | `-march=znver4 -mtune=znver4` | For a local build, use `-march=native -mtune=native` to target the host CPU. |
+| CUDA Toolkit | `/usr/local/cuda-12.9/bin/nvcc` | Required only for the CUDA shared library. |
+| NVIDIA GPU target | `sm_120` | Set the architecture for your GPU. For example, use `sm_80` for an A100. |
 
 ### Julia
 
-建议使用 Julia 1.11 或更高版本。本仓库已提供 `Project.toml` 和 `Manifest.toml`（Julia 1.11.7），**推荐直接使用**：
+Use Julia 1.11 or later. The repository includes `Project.toml` and a
+`Manifest.toml` generated with Julia 1.11.7. To install the pinned package
+versions, run the following command from the repository root.
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
-这会自动安装 `Manifest.toml` 中锁定的所有精确版本，保证可复现。
-
-如果你的 Julia 版本与 `Manifest.toml` 不一致，可以手动添加依赖作为备选：
+If your Julia version is incompatible with the manifest, you can add the
+dependencies manually.
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.add(["BitIntegers","JLD2","Combinatorics","Optim","NLSolversBase","LineSearches","DataFrames","Arpack","LinearMaps","PyCall"])'
 ```
 
-Julia 标准库依赖包括 `LinearAlgebra`、`SparseArrays`、`Random`、`Printf`、`Dates`、`Base.Threads` 等，不需要单独安装。
+Julia provides `LinearAlgebra`, `SparseArrays`, `Random`, `Printf`, `Dates` and
+`Base.Threads` out of the box.
 
-> **关于 CUDA.jl**：如果你使用 CUDA 后端（include `cunetwork.jl`），代码会自动检测 CUDA.jl 是否已安装，若未安装则自动调用 `Pkg.add("CUDA")` 进行安装，无需手动处理。
+For GPU runs, `jl/cubinsim.jl` loads CUDA.jl before including
+`jl/cuda/cunetwork.jl`. If CUDA.jl is missing, install it in the project
+environment before running the GPU examples.
 
-### Python（可选）
+```bash
+julia --project=. -e 'using Pkg; Pkg.add("CUDA")'
+```
 
-Python 只用于生成/读取分子积分、测试脚本和绘图脚本。按需安装：
+### Python packages
+
+The molecular examples use PySCF to generate integrals on the first run.
+Some tests and plotting scripts also use Python. Install the packages you need
+in the Python environment used by PyCall.
 
 ```bash
 python3 -m pip install numpy opt-einsum pyscf matplotlib openfermion
 ```
 
-### 配置 PyCall 使用 Conda 虚拟环境
+### Using PyCall with Conda
+
+To use a dedicated Conda environment, activate it and rebuild PyCall against
+its Python interpreter.
 
 ```bash
 conda create -n binsim python=3.11 -y && conda activate binsim
@@ -73,39 +104,43 @@ julia --project=. -e '
 '
 ```
 
-## 分子积分缓存
+## Molecular integral cache
 
-首次运行分子示例时，`build(mole)` 会自动调用 PySCF 生成单/双电子积分并保存到 `jld2file/` 目录。缓存文件路径格式为：
+On the first run, `build(mole)` calls PySCF to compute one- and two-electron
+integrals and saves them in `jld2file/`. The filename combines the molecule
+name, bond-length scale factor and basis set.
 
 ```text
-jld2file/分子名-键长比例-基组.jld2
+jld2file/<molecule>-<scale-factor>-<basis>.jld2
 ```
 
-例如：`jld2file/n2-1.0-sto-3g.jld2`
+For example, subsequent runs with the same settings reuse
+`jld2file/n2-1.0-sto-3g.jld2` and skip the PySCF calculation.
+The `jld2path` constant in `jl/binsim.jl` sets the cache directory.
 
-**后续运行同一参数会自动读取缓存，跳过耗时的 PySCF 调用。**
+**If you change a molecular geometry in `jl/geo.jl`, remove the corresponding
+cached `.jld2` file.** The next run will regenerate the integrals for the
+updated geometry.
 
-- 缓存目录由 `jl/binsim.jl` 中的 `jld2path` 定义
-- 如果你修改了 `jl/geo.jl` 中的分子几何参数（如键长），**需要手动删除对应的 `.jld2` 缓存文件**，下次运行才会重新调用 PySCF 生成新积分。
+## Installation
 
-## 安装
-
-### 1. 克隆仓库
+### 1. Clone the repository
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/halili138/BinSim.git
 cd BinSim
 ```
 
-### 2. 安装 Julia 依赖
+### 2. Install the Julia dependencies
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
-### 3. 设置线程环境变量
+### 3. Configure threading
 
-`jl/binsim.jl` 会读取并解析 `OMP_NUM_THREADS`，因此运行前必须设置为整数。
+Set `OMP_NUM_THREADS` to an integer before loading `jl/binsim.jl`. The module
+also uses this value to set the BLAS thread count.
 
 ```bash
 export OMP_NUM_THREADS=8
@@ -113,15 +148,14 @@ export OMP_PROC_BIND=close
 export OMP_PLACES=cores
 ```
 
-### 4. 编译 C++/CUDA 动态库
-
-进入 `src` 目录，先按机器修改 `Makefile`：
+### 4. Build the C++ and CUDA shared libraries
 
 ```bash
 cd src
 ```
 
-需要重点检查：
+Check the following settings in `Makefile` before building. The ellipses
+stand for the other compiler flags already in the file.
 
 ```makefile
 CXX := g++
@@ -130,67 +164,67 @@ CUXX := /usr/local/cuda-12.9/bin/nvcc
 CUXXFLAGS := ... -arch=sm_120 ...
 ```
 
-常见修改：
+- To target the local CPU, replace the two `znver4` flags in `CXXFLAGS` with `-march=native -mtune=native`.
+- For an NVIDIA A100, set `-arch=sm_80` in `CUXXFLAGS`.
+- To use the CUDA compiler on your `PATH`, set `CUXX := nvcc`.
 
-```makefile
-# 通用 CPU
-CXXFLAGS 中改为 -march=native -mtune=native
-# A100 GPU
-CUXXFLAGS 中改为 -arch=sm_80
-# 使用系统 nvcc
-CUXX := nvcc
+For a **CPU-only build**, request the five CPU libraries explicitly.
+
+```bash
+make clean && make -j lib/libham.so lib/libham_real.so lib/libbasis.so lib/libdiag.so lib/libotf_native.so
+cd ..
 ```
 
-然后编译：
+For a **CPU and CUDA build**, use the default target.
 
 ```bash
 make clean && make -j
 cd ..
 ```
 
-如果没有 CUDA/NVIDIA GPU，只想运行 CPU 代码，注释 Makefile 中 `all` 目标里的以下行再执行 `make`：
+The build places the CPU libraries in `src/lib/`.
 
-```makefile
-lib/libcuotf.so
-```
+| Library | Purpose |
+| --- | --- |
+| `libham.so` and `libham_real.so` | Hamiltonian construction |
+| `libbasis.so` | Basis management through `BasisManager` |
+| `libdiag.so` | Davidson diagonalization |
+| `libotf_native.so` | Native operators including `hvec`, `expm` and `grad` with 32- or 64-bit unsigned indices |
 
-CPU 主要动态库：
+Git ignores the locally built `src/lib/*.so` files.
 
-- `src/lib/libham.so` / `lib/libham_real.so` — 哈密顿量构建
-- `src/lib/libbasis.so` — BasisManager
-- `src/lib/libdiag.so` — Davidson 对角化
-- `src/lib/libotf_native.so` — 原生算符（hvec/expm/grad 等, Ti=uint32/64, 编译最快）
+## Examples
 
-> **版本控制约定**：`src/lib/*.so` 是本地编译产物，不随仓库提交。
+Start each example from the repository root. Both scripts set the molecule,
+bond-length scale factor and basis in the Julia source. The three command-line
+arguments determine the checkpoint filename.
 
-## 运行示例
-
-所有示例需在 `example/` 目录下运行，因为它们通过 `include("../jl/binsim.jl")` 加载主模块。
-
-### CPU VQE 示例
+### CPU VQE
 
 ```bash
 cd example
+mkdir -p callback
 export OMP_NUM_THREADS=8
 julia --project=.. host_vqe.jl c2h4 1.0 sto-3g
 ```
 
-### CUDA VQE 示例（串行单 GPU）
+### Single-GPU VQE
 
-从 `callback/vqe_uccgsd_n2_1.0_6-31g.jld2` 读取已优化初值 `x0` 后重启优化：
+This example resumes optimization from a saved parameter vector `x0`.
+Supply a checkpoint containing the vector under the key `x` at
+`example/callback/vqe_uccgsd_n2_1.0_6-31g.jld2` before running the command.
+The repository does not include this file.
 
 ```bash
 cd example
 julia --project=.. cuda_vqe.jl n2 1.0 6-31g
 ```
 
-## 常见错误
+## Troubleshooting
 
 ### 1. `ArgumentError: invalid base 10 digit 'N' in "Not Set"`
 
-未设置 `OMP_NUM_THREADS`。
-
-解决：
+Set `OMP_NUM_THREADS` before starting Julia.
 
 ```bash
 export OMP_NUM_THREADS=8
@@ -198,9 +232,9 @@ export OMP_NUM_THREADS=8
 
 ### 2. `could not load library "src/lib/lib*.so"`
 
-动态库不存在或未编译。
-
-解决：
+If the shared libraries are missing, repeat the CPU-only or CUDA build
+from step 4. To rebuild all libraries from the repository root, run the
+following command.
 
 ```bash
 cd src && make clean && make && cd ..
@@ -208,18 +242,19 @@ cd src && make clean && make && cd ..
 
 ### 3. `Illegal instruction (core dumped)`
 
-CPU 架构参数不匹配。
+Check that the compiler flags match the CPU running BinSim. For a local
+build, set `-march=native -mtune=native` in `src/Makefile` and rebuild.
 
-解决：将 `src/Makefile` 中改为 `-march=native -mtune=native` 后重新编译。
+### 4. `nvcc: command not found` or CUDA compilation fails
 
-### 4. `nvcc: command not found` 或 CUDA 编译失败
+Check that the CUDA Toolkit is installed, that `CUXX` points to `nvcc`,
+and that `-arch` matches your GPU. For CPU-only builds, omit the CUDA
+target as described in the build instructions.
 
-CUDA Toolkit 未安装、路径不对，或 GPU 架构参数不匹配。
+### 5. Missing molecular integrals or repeated PySCF calculations
 
-解决：修改 `CUXX` 路径和 `-arch` 参数，或不使用 GPU 时注释 CUDA 目标。
-
-### 5. 分子示例找不到积分数据或重复运行 PySCF 很慢
-
-缓存文件路径变更。旧路径 `jld2file/基组/xxx.jld2` 已废弃，新路径为 `jld2file/xxx.jld2`（无 basis 子目录）。
-
-解决：删除旧的 `jld2file/sto-3g/`、`jld2file/6-31g/`、`jld2file/cc-pvdz/` 目录，重新运行让 PySCF 生成新缓存。
+BinSim now looks for `jld2file/<filename>.jld2`. Older versions used
+`jld2file/<basis>/<filename>.jld2`. Check the cache location and rerun
+the example to generate the new file. Once the new cache is in place,
+you can remove obsolete directories such as `jld2file/sto-3g/`,
+`jld2file/6-31g/` and `jld2file/cc-pvdz/`.
