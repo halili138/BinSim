@@ -1,0 +1,12 @@
+{
+  "geo": "N 0.000000 0.000000 0.000000; N 0.000000 0.000000 1.100000",
+  "basis": "6-31g",
+  "charge": 0,
+  "molecular_spin": 0,
+  "symmetry": "auto",
+  "ncore": 0,
+  "active_norb": 0,
+  "scf_method": "rhf",
+  "scf_tol": 1e-10,
+  "scf_maxiter": 200
+}

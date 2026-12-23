@@ -1,0 +1,22 @@
+{
+  "section": "SI S5",
+  "system": "P-cluster",
+  "norb": 73,
+  "nelec": [57, 57],
+  "point_group": "C1",
+  "group": [0, 0],
+  "matrix_shape": [2702, 2702],
+  "structural_rank_bound": 75,
+  "dtype": "float64",
+  "singular_values_Ha_one_based": {
+    "1": 17346.36675104279,
+    "75": 3.862945965867038e-4,
+    "76": 7.703334304239991e-12
+  },
+  "selection": "Retain singular values strictly greater than the absolute threshold.",
+  "jw_tol_Ha": 1e-12,
+  "svd_tol_Ha": 1e-11,
+  "retained_rank": 75,
+  "input_file_sha256": "6472905f67cd447647d649e90a7e4b17dfd3b45ed6492520b5adf941ec2b2050",
+  "sources": ["BinSim v1.10, 22e345a, diagonal group spectrum", "BinSim v1.10.1, 180d538, Hamiltonian preflight"]
+}

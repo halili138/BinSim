@@ -1,0 +1,196 @@
+{
+  "CH3OOH": {
+    "basis": "STO-3G",
+    "point_group": "C1",
+    "irrep": "A",
+    "dimension": 736145424,
+    "norb": 19,
+    "nelec": [
+      13,
+      13
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "C -0.374699730951000 1.369671534210000 0.000000000000000; O 0.000000000000000 0.000000000000000 0.000000000000000; O 1.460000000000000 0.000000000000000 0.000000000000000; H 1.628438732337000 -0.477631760211000 0.827282475994000; H 0.520352907005000 1.991749322986000 0.000000000000000; H -0.966241156593000 1.585063207556000 0.889823110962000; H -0.966241156593000 1.585063207556000 -0.889823110962000",
+      "basis": "sto-3g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      19
+    ],
+    "symmetry_projection": "C1 has only label 0. All entries are symmetry allowed."
+  },
+  "CH3CN": {
+    "basis": "STO-3G",
+    "point_group": "Cs",
+    "irrep": "A'",
+    "dimension": 506405120,
+    "norb": 18,
+    "nelec": [
+      11,
+      11
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "C 0.000000000000000 0.000000000000000 0.000000000000000; C 0.000000000000000 0.000000000000000 1.461500000000000; N 0.000000000000000 0.000000000000000 2.620500000000000; H 1.023312573783334 0.000000000000000 -0.370737017759124; H -0.511656286891667 0.886214684908405 -0.370737017759124; H -0.511656286891667 -0.886214684908405 -0.370737017759124",
+      "basis": "sto-3g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "Cs",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      14,
+      4
+    ],
+    "symmetry_projection": "For h1 and h2 separately, flag entries with nonzero XOR of all orbital labels. Reject if the largest absolute flagged entry exceeds 1e-9 Eh. Set flagged entries to zero before writing the frozen BSI1 file. Reported discarded values precede projection."
+  },
+  "CH4": {
+    "basis": "6-31G(d)",
+    "point_group": "D2",
+    "irrep": "A",
+    "dimension": 173375964,
+    "norb": 22,
+    "nelec": [
+      5,
+      5
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "C 0.000000000000000 0.000000000000000 0.000000000000000; H 0.629311793416692 0.629311793416692 0.629311793416692; H 0.629311793416692 -0.629311793416692 -0.629311793416692; H -0.629311793416692 0.629311793416692 -0.629311793416692; H -0.629311793416692 -0.629311793416692 0.629311793416692",
+      "basis": "6-31g(d)",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "D2",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      7,
+      5,
+      5,
+      5
+    ],
+    "symmetry_projection": "For h1 and h2 separately, flag entries with nonzero XOR of all orbital labels. Reject if the largest absolute flagged entry exceeds 1e-9 Eh. Set flagged entries to zero before writing the frozen BSI1 file. Reported discarded values precede projection."
+  },
+  "H2O": {
+    "basis": "cc-pVDZ",
+    "point_group": "C2v",
+    "irrep": "A1",
+    "dimension": 451681246,
+    "norb": 24,
+    "nelec": [
+      5,
+      5
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "H 0.000000000000000 0.586504154273002 -0.757480611646602; O 0.000000000000000 0.000000000000000 0.000000000000000; H 0.000000000000000 0.586504154273002 0.757480611646602",
+      "basis": "cc-pvdz",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "C2v",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      11,
+      2,
+      4,
+      7
+    ],
+    "symmetry_projection": "For h1 and h2 separately, flag entries with nonzero XOR of all orbital labels. Reject if the largest absolute flagged entry exceeds 1e-9 Eh. Set flagged entries to zero before writing the frozen BSI1 file. Reported discarded values precede projection."
+  },
+  "O2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 239373732,
+    "norb": 18,
+    "nelec": [
+      8,
+      8
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "O 0.000000000000000 0.000000000000000 0.000000000000000; O 0.000000000000000 0.000000000000000 1.210000000000000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "D2h",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      5,
+      0,
+      2,
+      2,
+      0,
+      5,
+      2,
+      2
+    ],
+    "symmetry_projection": "For h1 and h2 separately, flag entries with nonzero XOR of all orbital labels. Reject if the largest absolute flagged entry exceeds 1e-9 Eh. Set flagged entries to zero before writing the frozen BSI1 file. Reported discarded values precede projection."
+  },
+  "N2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 126608256,
+    "norb": 18,
+    "nelec": [
+      7,
+      7
+    ],
+    "units": "angstrom",
+    "request": {
+      "geo": "N 0.000000 0.000000 0.000000; N 0.000000 0.000000 1.100000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-11,
+      "scf_maxiter": 200
+    },
+    "orbital_order": "PySCF canonical RHF spatial orbitals in active-slice order",
+    "orbital_counts_by_irrep": [
+      5,
+      0,
+      2,
+      2,
+      0,
+      5,
+      2,
+      2
+    ]
+  }
+}

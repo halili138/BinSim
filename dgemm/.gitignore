@@ -1,0 +1,11 @@
+/build*/
+/.deps/
+/third_party/*/build*/
+/jctc/svd-pair/build*/
+/jctc/figures/*.pdf
+!src/benchmark/
+!jctc/data/
+*.so
+*.ham
+*.bin
+/jctc/build/

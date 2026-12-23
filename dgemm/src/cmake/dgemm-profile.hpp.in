@@ -1,0 +1,3 @@
+#pragma once
+
+#define BINSIM_DGEMM_PROFILE { @dgemm_profile_values@ }

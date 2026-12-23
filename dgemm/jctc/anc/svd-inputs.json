@@ -1,0 +1,177 @@
+{
+  "C2H4": {
+    "basis": "STO-3G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 1131361,
+    "norb": 14,
+    "nelec": [
+      8,
+      8
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "C -0.665000 0.000000 0.000000; C 0.665000 0.000000 0.000000; H -1.226081 0.922816 0.000000; H -1.226081 -0.922816 0.000000; H 1.226081 0.922816 0.000000; H 1.226081 -0.922816 0.000000",
+      "basis": "sto-3g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": false
+  },
+  "C2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 43114512,
+    "norb": 18,
+    "nelec": [
+      6,
+      6
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "C 0.000000 0.000000 0.000000; C 0.000000 0.000000 1.240000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": false
+  },
+  "C2H6": {
+    "basis": "STO-3G",
+    "point_group": "C2h",
+    "irrep": "Ag",
+    "dimension": 32720336,
+    "norb": 16,
+    "nelec": [
+      9,
+      9
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "C 0.000000 0.000000 0.000000; C 1.540000 0.000000 0.000000; H -0.363849 1.027479 0.000000; H -0.363849 -0.513740 0.889823; H -0.363849 -0.513740 -0.889823; H 1.903849 0.513740 0.889823; H 1.903849 -1.027479 0.000000; H 1.903849 0.513740 -0.889823",
+      "basis": "sto-3g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": true
+  },
+  "N2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 126608256,
+    "norb": 18,
+    "nelec": [
+      7,
+      7
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "N 0.000000 0.000000 0.000000; N 0.000000 0.000000 1.100000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": false
+  },
+  "O2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 239373732,
+    "norb": 18,
+    "nelec": [
+      8,
+      8
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "O 0.000000 0.000000 0.000000; O 0.000000 0.000000 1.210000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": false
+  },
+  "HCN": {
+    "basis": "6-31G",
+    "point_group": "C2v",
+    "irrep": "A1",
+    "dimension": 1502950144,
+    "norb": 20,
+    "nelec": [
+      7,
+      7
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "H 0.000000 0.000000 -1.060000; C 0.000000 0.000000 0.000000; N 0.000000 0.000000 1.160000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": false
+  },
+  "C2H2": {
+    "basis": "6-31G",
+    "point_group": "D2h",
+    "irrep": "Ag",
+    "dimension": 3637159040,
+    "norb": 22,
+    "nelec": [
+      7,
+      7
+    ],
+    "units": "Angstrom",
+    "request": {
+      "geo": "C 0.000000 0.000000 0.600000; C 0.000000 0.000000 -0.600000; H 0.000000 0.000000 1.660000; H 0.000000 0.000000 -1.660000",
+      "basis": "6-31g",
+      "charge": 0,
+      "molecular_spin": 0,
+      "symmetry": "auto",
+      "ncore": 0,
+      "active_norb": 0,
+      "scf_method": "rhf",
+      "scf_tol": 1e-10,
+      "scf_maxiter": 200
+    },
+    "symmetry_projection": true
+  }
+}

@@ -1,0 +1,72 @@
+% Group indices label the two alpha flips (rows) and two beta flips (columns).
+\begin{tikzpicture}[x=1cm,y=-1cm,inner sep=0pt,outer sep=0pt,
+    font=\small,
+    heading/.style={anchor=west,font=\sffamily\bfseries\small,text=ink},
+    note/.style={anchor=east,text=ink},
+    flow/.style={-{Stealth[length=2.1mm]},draw=ink,line width=.8pt},
+    rule/.style={draw=ink!30,line width=.5pt}]
+  \definecolor{ink}{HTML}{203346}
+  \definecolor{aspin}{HTML}{006B92}
+  \definecolor{bspin}{HTML}{AF4B12}
+  \definecolor{core}{HTML}{67438F}
+  % A labeled block centered at (x,y), with width, height, color and contents.
+  \newcommand{\svdblock}[6]{%
+    \path[draw=#5!75,fill=#5!10,line width=.65pt]
+      (#1-#3/2,#2-#4/2) rectangle (#1+#3/2,#2+#4/2);
+    \node[text=#5!82!black] at (#1,#2) {$#6$};}
+  \newcommand{\svdbracket}[4]{%
+    \draw[ink,line width=.75pt] (#1+.11,#3) -| (#1,#4) -- (#1+.11,#4)
+                                  (#2-.11,#3) -| (#2,#4) -- (#2-.11,#4);}
+  \node[heading] at (0,0) {(a) \quad First SVD within each group};
+  \node[note] at (15.4,0) {$g_{ij}=(x_i,y_j),\quad i,j\in\{1,2\}$};
+  \foreach \i/\y in {1/1.22,2/2.94}{
+    \foreach \j/\x in {1/0.49,2/8.59}{
+      \begin{scope}[shift={(\x,\y)}]
+        \svdblock{.85}{0}{1.7}{1.42}{ink}{M_{\i\j}}
+        \node at (2.17,0) {$=$};
+        \svdblock{3.21}{0}{1.15}{1.42}{aspin}{W_{\i\j}^{\alpha}}
+        \node at (4.14,0) {$\cdot$};
+        \svdblock{5.40}{0}{1.82}{.86}{bspin}{(W_{\i\j}^{\beta})^{\trans}}
+      \end{scope}
+    }
+  }
+  \draw[rule] (0,4.05) -- (15.4,4.05);
+  \node[heading] at (0,4.57) {(b) \quad Second SVD across groups};
+  \node[note] at (15.4,4.57) {Rows aligned by parity mask};
+  \foreach \y/\axiscolor/\spin/\mask/\idx/\idA/\idB/\coord in
+    {5.82/aspin/\alpha/x/i/i1/i2/A,7.54/bspin/\beta/y/j/1j/2j/B}{
+    \begin{scope}[shift={(0,\y)}]
+      \node[anchor=west,text=\axiscolor!85!black] at (.25,0)
+        {Fixed $\spin$ flip $\mask_{\idx}$};
+      \svdbracket{3.6}{6.49}{-.80}{.80}
+      \svdblock{4.40}{0}{1.15}{1.42}{\axiscolor}{W_{\idA}^{\spin}}
+      \svdblock{5.69}{0}{1.15}{1.42}{\axiscolor}{W_{\idB}^{\spin}}
+      \draw[flow] (6.99,0) -- (8.85,0) node[midway,above=3pt,font=\sffamily\footnotesize] {SVD};
+      \svdblock{9.99}{0}{1.15}{1.42}{\axiscolor}{Q_{\idx}^{\spin}}
+      \node at (11,0) {$\cdot$};
+      \svdbracket{11.42}{14.91}{-.51}{.51}
+      \svdblock{12.33}{0}{1.52}{.85}{\axiscolor}{\mathbf{\coord}_{\idA}}
+      \svdblock{14}{0}{1.52}{.85}{\axiscolor}{\mathbf{\coord}_{\idB}}
+    \end{scope}
+  }
+  \draw[rule] (0,8.72) -- (15.4,8.72);
+  \node[heading] at (0,9.24) {(c) \quad Shared bases and group-specific couplings};
+  \node[note] at (15.4,9.24) {$T_{ij}=\mathbf{A}_{ij}\mathbf{B}_{ij}^{\trans}$};
+  \begin{scope}[shift={(0,11.34)}]
+    \svdbracket{.04}{3.84}{-1.58}{1.58}
+    \svdbracket{4.96}{7.66}{-1.58}{1.58}
+    \svdbracket{8.23}{10.93}{-1.07}{1.07}
+    \svdbracket{11.5}{15.3}{-1.07}{1.07}
+    \node at (4.40,0) {$=$};
+    \foreach \i/\u in {1/-1,2/1}{
+      \foreach \j/\v in {1/-1,2/1}{
+        \svdblock{1.94+.89*\v}{.76*\u}{1.68}{1.42}{ink}{M_{\i\j}}
+        \svdblock{9.58+.62*\v}{.5*\u}{1.13}{.87}{core}{T_{\i\j}}
+      }
+      \svdblock{6.31+.62*\u}{.76*\u}{1.13}{1.42}{aspin}{Q_{\i}^{\alpha}}
+      \node[ink!70] at (6.31-.62*\u,.76*\u) {$0$};
+      \svdblock{13.4+.89*\u}{.5*\u}{1.68}{.87}{bspin}{(Q_{\i}^{\beta})^{\trans}}
+      \node[ink!70] at (13.4-.89*\u,.5*\u) {$0$};
+    }
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+{
+  "inputs": "cpu-inputs.json",
+  "systems": [
+    "CH3OOH",
+    "CH3CN",
+    "CH4",
+    "H2O",
+    "O2"
+  ],
+  "binsim_revision": "9da2470b2fabcbefadd0d41300de69184b8bf155",
+  "reference": "pyscf.fci.direct_spin1_symm.contract_2e",
+  "pyscf": "2.8.0",
+  "cpu": "AMD EPYC 9A14",
+  "threads_per_program": 48,
+  "blas_threads": 1,
+  "calls_per_program_per_system": 1,
+  "dtype": "float64",
+  "mapping": "jw",
+  "spin_order": "aabb",
+  "jw_tol_Ha": 1e-12,
+  "svd_tol_Ha": 1e-12,
+  "initial_vector": {
+    "generator": "MT19937-64",
+    "seed_per_system": 2026,
+    "coefficient": "2^(-52) * floor(r/2^11) - 1 for each unsigned 64-bit output r",
+    "ordering": "Increasing alpha irrep, then alpha mask, then beta mask (fastest)",
+    "normalization": "One FP64 normalization before sharing the same array with both programs"
+  },
+  "scalar_offset": "Included in both products. PySCF adds E0/nelec to each diagonal h1 entry before absorb_h1e with fac=0.5.",
+  "difference_norm_Ha": "Subtract raw products element by element, sum squared differences in blocks of up to 2^20 elements, take the square root of the total."
+}

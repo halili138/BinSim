@@ -1,5 +1,16 @@
 # BinSim
 
+## JCTC 单机 DGEMM 和复现资料
+
+[单机 C++ 使用说明](dgemm/README.md)包含 PySCF 积分生成、两层 SVD、完整 Hv、Davidson 和 LOBPCG。
+[正文和 SI 的复现指南](dgemm/jctc/README.md)提供 PySCF 与 pyscf_opt 对照、SVD1/SVD2 配对和 Cr₂ CASSCF。
+这套代码使用独立的 CMake 构建, 无需安装 Julia 或 CUDA。
+
+只需从随稿记录生成八张表时, 在仓库根目录运行 `make -C dgemm/jctc tables`。
+生成三张图使用 `make -C dgemm/jctc figures`。两条命令都不会启动量子化学计算。
+
+## Julia、C++ 和 CUDA
+
 BinSim 是一个用于量子多体/量子化学模型模拟的 Julia 代码库，核心计算由 Julia 调用本仓库 `src/extern` 中的 C++/CUDA 动态库完成。当前代码支持：
 
 - 分子体系、周期性体系（PBC）和自定义模型体系；

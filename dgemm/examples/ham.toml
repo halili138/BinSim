@@ -1,0 +1,8 @@
+# Relative paths are resolved from this file's directory.
+input.integrals = "integrals.bin"
+output.ham = "operator.ham"
+space.symmetry = true
+space.sector = 0
+compile.mapping = "jw"
+compile.jw_tol = 1e-12
+compile.svd_tol = 1e-12
